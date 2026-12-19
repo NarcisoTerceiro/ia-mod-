@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: godmod3
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      # Set the real values in the Render dashboard (Environment tab).
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_API_BASE
+        value: https://integrate.api.nvidia.com/v1
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3.5-super-vl-120b-a12b
+      - key: NEXT_PUBLIC_HAS_SERVER_KEY
+        value: "true"
